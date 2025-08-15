@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laporan Observasi Hewan – Susila X6 (Absen 5)</title>
+  <style>
+    :root{
+      --bg:#0f172a;           /* slate-900 */
+      --panel:#0b1226;        /* deeper panel */
+      --ink:#e5e7eb;          /* gray-200 */
+      --muted:#9aa1b2;        /* gray-400 */
+      --accent:#38bdf8;       /* sky-400 */
+      --accent-2:#c084fc;     /* violet-400 */
+      --ok:#22c55e;           /* green-500 */
+      --warn:#f59e0b;         /* amber-500 */
+      --danger:#ef4444;       /* red-500 */
+      --card:#11183a;         /* card bg */
+      --ring: rgba(56,189,248,.3);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(56,189,248,.15), transparent 60%),
+                 radial-gradient(1200px 600px at 110% 10%, rgba(192,132,252,.15), transparent 60%),
+                 var(--bg);
+      line-height:1.6;
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:saturate(140%) blur(8px);
+      background:linear-gradient(180deg, rgba(15,23,42,.92), rgba(15,23,42,.65));
+      border-bottom:1px solid rgba(148,163,184,.2);
+    }
+    .container{max-width:1100px; margin:auto; padding: 18px 20px}
+    .hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:22px; align-items:center; padding: 24px 0}
+    .title{font-size: clamp(26px, 3.5vw, 46px); margin:0 0 10px; line-height:1.15}
+    .subtitle{color:var(--muted); margin:0 0 6px}
+    .badge{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border:1px solid rgba(148,163,184,.25); border-radius:999px; font-size:13px; color:#cbd5e1; background:rgba(2,6,23,.5)}
+    .grid{display:grid; gap:18px}
+    .two{grid-template-columns: repeat(2, minmax(0,1fr))}
+    .three{grid-template-columns: repeat(3, minmax(0,1fr))}
+    .card{background:linear-gradient(180deg, rgba(17,24,58,.8), rgba(11,18,38,.9)); border:1px solid rgba(148,163,184,.18); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden}
+    .card .head{display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid rgba(148,163,184,.15); background:rgba(2,6,23,.35)}
+    .card .head h3{margin:0; font-size:18px}
+    .card .body{padding:16px}
+    .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+    .meta .pill{padding:4px 10px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.3); color:#bfe8fb; font-size:12px}
+    .nav{display:flex; gap:10px; flex-wrap:wrap}
+    .nav a{padding:8px 12px; border-radius:10px; text-decoration:none; color:#e2e8f0; border:1px solid rgba(148,163,184,.2); background:rgba(11,18,38,.7)}
+    .nav a:hover{border-color:var(--accent); box-shadow:0 0 0 3px var(--ring)}
+    .table{width:100%; border-collapse:collapse; font-size:14px}
+    .table th,.table td{padding:10px 12px; border-bottom:1px dashed rgba(148,163,184,.22); vertical-align:top}
+    .table th{color:#cbd5e1; text-align:left; width:30%}
+    figure{margin:0; display:grid; grid-template-columns: 160px 1fr; gap:14px; align-items:center}
+    .illus{height:120px; border-radius:14px; background:linear-gradient(135deg, rgba(56,189,248,.15), rgba(192,132,252,.22)); border:1px solid rgba(148,163,184,.25); display:flex; align-items:center; justify-content:center; font-weight:700; color:#cbd5e1}
+    .tips{font-size:13px; color:#cbd5e1; background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.35); padding:10px 12px; border-radius:12px}
+    .footer{opacity:.8; font-size:13px; color:#cbd5e1; padding:18px 0 40px}
+    .printbar{display:flex; gap:10px; align-items:center; justify-content:flex-end}
+    .btn{cursor:pointer; padding:9px 12px; border-radius:12px; border:1px solid rgba(148,163,184,.25); background:rgba(11,18,38,.7); color:#e2e8f0}
+    .btn:hover{border-color:var(--accent-2); box-shadow:0 0 0 3px rgba(192,132,252,.2)}
+    .tag{font-weight:600; color:#bae6fd}
+    .divider{height:1px; background:linear-gradient(90deg, rgba(148,163,184,.1), rgba(148,163,184,.4), rgba(148,163,184,.1)); margin:22px 0}
+    @media (max-width:900px){
+      .hero{grid-template-columns: 1fr}
+      figure{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="hero">
+        <div>
+          <div class="badge">Laporan Observasi • Zoologi Dasar</div>
+          <h1 class="title">Laporan Observasi Beberapa Hewan: Gurita, Gajah, Belalang, dan Tupai</h1>
+          <p class="subtitle">Disusun untuk memenuhi tugas mata pelajaran Biologi. Laporan ini memuat identitas, klasifikasi, ciri-ciri, habitat, perilaku, peran ekosistem, dan kesimpulan tiap hewan.</p>
+          <nav class="nav" aria-label="Navigasi bagian hewan">
+            <a href="#gurita">Gurita</a>
+            <a href="#gajah">Gajah</a>
+            <a href="#belalang">Belalang</a>
+            <a href="#tupai">Tupai</a>
+          </nav>
+        </div>
+        <div class="card">
+          <div class="head"><h3>Identitas Penyusun</h3></div>
+          <div class="body">
+            <div class="grid two">
+              <div>
+                <p><span class="tag">Nama</span><br><strong>Susila</strong></p>
+                <p><span class="tag">Kelas</span><br><strong>X6</strong></p>
+              </div>
+              <div>
+                <p><span class="tag">No. Absen</span><br><strong>5</strong></p>
+                <p><span class="tag">Tanggal</span><br><strong id="tanggal"></strong></p>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="printbar">
+              <button class="btn" onclick="window.print()" title="Cetak / simpan PDF">🖨️ Cetak / Simpan PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- RINGKASAN TUJUAN -->
+    <section class="card" aria-labelledby="tujuan">
+      <div class="head"><h3 id="tujuan">Tujuan & Metode Observasi</h3></div>
+      <div class="body">
+        <div class="grid two">
+          <div>
+            <p><strong>Tujuan:</strong> Mengidentifikasi karakteristik morfologi, perilaku, dan peran ekologi dari empat hewan berbeda untuk memahami keanekaragaman adaptasi di lingkungan darat dan laut.</p>
+            <p><strong>Ruang lingkup:</strong> Klasifikasi taksonomi dasar, ciri-ciri utama, habitat, pola makan, reproduksi, adaptasi, dan fakta unik.</p>
+          </div>
+          <div>
+            <p><strong>Metode:</strong> Studi literatur buku pelajaran dan sumber tepercaya, pengamatan langsung/ tidak langsung (video/dokumenter), serta pencatatan sistematis.</p>
+            <p class="tips">Tips: Bandingkan hewan dari filum/kelas berbeda untuk melihat bagaimana <em>adaptasi</em> membentuk perilaku dan peran dalam jaring-jaring makanan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GURITA -->
+    <section id="gurita" class="card" aria-labelledby="judul-gurita">
+      <div class="head"><h3 id="judul-gurita">Gurita (<em>Order Octopoda</em>)</h3></div>
+      <div class="body">
+        <figure>
+          <div class="illus">Ilustrasi Gurita</div>
+          <figcaption>
+            Invertebrata laut dari kelas <strong>Cephalopoda</strong> (filum <strong>Mollusca</strong>) yang dikenal cerdas, memiliki delapan lengan dengan alat isap (sucker), dan kemampuan kamuflase cepat.
+          </figcaption>
+        </figure>
+        <div class="divider"></div>
+        <table class="table" aria-label="Tabel data gurita">
+          <tr><th>Klasifikasi</th><td>Kingdom: Animalia • Filum: Mollusca • Kelas: Cephalopoda • Ordo: Octopoda</td></tr>
+          <tr><th>Habitat</th><td>Perairan laut dangkal hingga dalam; terumbu karang, celah batu, dan dasar berpasir.</td></tr>
+          <tr><th>Pola Makan</th><td>Karnivora: kepiting, kerang, ikan kecil; menggunakan paruh kuat dan racun ringan pada beberapa spesies.</td></tr>
+          <tr><th>Ciri-ciri</th><td>8 lengan ber-sucker, tanpa cangkang luar, tiga jantung, darah berpigmen hemocyanin, mata berkembang baik, kulit dengan sel kromatofor untuk berubah warna/tekstur.</td></tr>
+          <tr><th>Perilaku</th><td>Sangat cerdas; mampu memecahkan masalah, membuka tutup; aktif malam hari; menyemprotkan tinta untuk melarikan diri.</td></tr>
+          <tr><th>Reproduksi</th><td>Bertelur; jantan menggunakan <em>hectocotylus</em>; induk betina menjaga telur hingga menetas; fase muda beberapa spesies melalui tahap <em>paralarva</em>.</td></tr>
+          <tr><th>Peran Ekosistem</th><td>Predator tingkat menengah yang mengontrol populasi krustasea dan moluska; mangsa bagi hiu, moray, dan mamalia laut.</td></tr>
+          <tr><th>Fakta unik</th><td>Dapat meregenerasi lengan; kemampuan kamuflase berlangsung dalam milidetik; sistem saraf tersebar—sebagian besar neuron berada di lengan.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- GAJAH -->
+    <section id="gajah" class="card" aria-labelledby="judul-gajah">
+      <div class="head"><h3 id="judul-gajah">Gajah (<em>Family Elephantidae</em>)</h3></div>
+      <div class="body">
+        <figure>
+          <div class="illus">Ilustrasi Gajah</div>
+          <figcaption>
+            Mamalia darat terbesar; memiliki belalai multifungsi, gading (pada sebagian), dan struktur sosial yang kuat dipimpin betina dewasa (<em>matriarch</em>).
+          </figcaption>
+        </figure>
+        <div class="divider"></div>
+        <table class="table" aria-label="Tabel data gajah">
+          <tr><th>Klasifikasi</th><td>Kingdom: Animalia • Filum: Chordata • Kelas: Mammalia • Ordo: Proboscidea • Famili: Elephantidae</td></tr>
+          <tr><th>Habitat</th><td>Savanna, hutan, dan padang rumput Afrika & Asia (tergantung spesies).</td></tr>
+          <tr><th>Pola Makan</th><td>Herbivora: rumput, daun, ranting, buah; konsumsi air tinggi.</td></tr>
+          <tr><th>Ciri-ciri</th><td>Belalai untuk bernapas, minum, mengambil makanan; telinga besar (regulasi suhu); kulit tebal; gading dari dentin (sering pada jantan).</td></tr>
+          <tr><th>Perilaku</th><td>Bergerak dalam kelompok keluarga; komunikasi dengan infrasonik; memiliki ingatan kuat dan perilaku empatik.</td></tr>
+          <tr><th>Reproduksi</th><td>Melahirkan (vivipar); masa kebuntingan ±22 bulan—terlama di antara mamalia darat; 1 anak per kelahiran.</td></tr>
+          <tr><th>Peran Ekosistem</th><td>"Insinyur ekosistem": membuka jalur di hutan, menyebarkan biji, menggali sumber air; memengaruhi struktur vegetasi.</td></tr>
+          <tr><th>Fakta unik</th><td>Belalai mengandung ±40.000 otot; dapat mengenali diri di cermin; menggunakan debu/ lumpur sebagai tabir surya alami.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- BELALANG -->
+    <section id="belalang" class="card" aria-labelledby="judul-belalang">
+      <div class="head"><h3 id="judul-belalang">Belalang (<em>Ordo Orthoptera</em>)</h3></div>
+      <div class="body">
+        <figure>
+          <div class="illus">Ilustrasi Belalang</div>
+          <figcaption>
+            Serangga dengan kaki belakang kuat untuk melompat; menghasilkan bunyi dengan menggesekkan sayap (<em>stridulasi</em>) pada banyak spesies.
+          </figcaption>
+        </figure>
+        <div class="divider"></div>
+        <table class="table" aria-label="Tabel data belalang">
+          <tr><th>Klasifikasi</th><td>Kingdom: Animalia • Filum: Arthropoda • Kelas: Insecta • Ordo: Orthoptera</td></tr>
+          <tr><th>Habitat</th><td>Padang rumput, persawahan, semak; umum di daerah bervegetasi rendah–sedang.</td></tr>
+          <tr><th>Pola Makan</th><td>Herbivora: daun, rumput, tanaman budidaya.</td></tr>
+          <tr><th>Ciri-ciri</th><td>Tubuh bersegmen, eksoskeleton; antena; mata majemuk; dua pasang sayap; metamorfosis tidak sempurna (telur → nimfa → dewasa).</td></tr>
+          <tr><th>Perilaku</th><td>Melompat jauh; beberapa spesies dapat berpindah massal (hama wereng/ belalang kembara).</td></tr>
+          <tr><th>Reproduksi</th><td>Bertelur; telur diletakkan dalam ootek di tanah/ tumbuhan; perkembangan hemimetabola.</td></tr>
+          <tr><th>Peran Ekosistem</th><td>Herbivora penting; menjadi mangsa burung, reptil, dan mamalia kecil; dapat menjadi hama pertanian jika populasinya meledak.</td></tr>
+          <tr><th>Fakta unik</th><td>Kaki belakang memiliki otot seperti pegas untuk lompatan kuat; mampu mendeteksi getaran melalui organ timpani.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- TUPAI -->
+    <section id="tupai" class="card" aria-labelledby="judul-tupai">
+      <div class="head"><h3 id="judul-tupai">Tupai (<em>Famili Sciuridae</em>)</h3></div>
+      <div class="body">
+        <figure>
+          <div class="illus">Ilustrasi Tupai</div>
+          <figcaption>
+            Mamalia kecil gesit, ekor lebat untuk keseimbangan; beberapa spesies arboreal (hidup di pohon) dan aktif di siang hari.
+          </figcaption>
+        </figure>
+        <div class="divider"></div>
+        <table class="table" aria-label="Tabel data tupai">
+          <tr><th>Klasifikasi</th><td>Kingdom: Animalia • Filum: Chordata • Kelas: Mammalia • Ordo: Rodentia • Famili: Sciuridae</td></tr>
+          <tr><th>Habitat</th><td>Hutan, taman kota, kebun; membuat sarang di lubang pohon atau cabang.</td></tr>
+          <tr><th>Pola Makan</th><td>Omnivora ringan: biji, kacang, buah, tunas; kadang serangga/ jamur.</td></tr>
+          <tr><th>Ciri-ciri</th><td>Gigi seri tumbuh terus (rodensia); cakar tajam untuk memanjat; penglihatan dan keseimbangan baik.</td></tr>
+          <tr><th>Perilaku</th><td>Menyimpan makanan (menimbun); vokalisasi/ ekor sebagai sinyal; beberapa spesies melakukan hibernasi/ torpor musiman.</td></tr>
+          <tr><th>Reproduksi</th><td>Melahirkan; kebuntingan ±40–45 hari (bervariasi spesies); 2–4 anak per kelahiran, dirawat dalam sarang.</td></tr>
+          <tr><th>Peran Ekosistem</th><td>Penyebar biji penting—biji yang tertimbun dan terlupa dapat tumbuh menjadi tanaman baru; mangsa bagi predator (ular, burung pemangsa).</td></tr>
+          <tr><th>Fakta unik</th><td>Kebiasaan menimbun (caching) membantu regenerasi hutan; ekor berfungsi seperti "kemudi" saat melompat.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- KESIMPULAN PERBANDINGAN -->
+    <section class="card" aria-labelledby="kesimpulan">
+      <div class="head"><h3 id="kesimpulan">Kesimpulan & Perbandingan</h3></div>
+      <div class="body">
+        <p>Lima aspek utama yang membedakan keempat hewan ini:</p>
+        <ol>
+          <li><strong>Kerabat/Filum:</strong> Gurita (Mollusca) berbeda jauh dari tiga lainnya yang bertulang belakang (Chordata). Belalang adalah Arthropoda (invertebrata), sedangkan gajah & tupai adalah Mammalia.</li>
+          <li><strong>Habitat:</strong> Gurita akuatik (laut), sedangkan tiga lainnya terestrial dengan variasi hutan–savanna–lahan pertanian.</li>
+          <li><strong>Pola makan:</strong> Bervariasi dari karnivora (gurita), herbivora (gajah, belalang), hingga omnivora ringan (tupai).</li>
+          <li><strong>Reproduksi & Perkembangan:</strong> Gurita & belalang bertelur; belalang hemimetabola, gurita dengan fase <em>paralarva</em> pada beberapa spesies; mamalia (gajah, tupai) melahirkan dan menyusui.</li>
+          <li><strong>Peran Ekosistem:</strong> Gajah sebagai insinyur ekosistem darat; gurita predator laut; belalang sebagai konsumen primer sekaligus potensi hama; tupai sebagai penyebar biji.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- LAMPIRAN RINGKAS -->
+    <section class="card" aria-labelledby="tabel-ringkas">
+      <div class="head"><h3 id="tabel-ringkas">Tabel Ringkas Perbandingan</h3></div>
+      <div class="body">
+        <div class="grid three">
+          <div class="card"><div class="body">
+            <h4 style="margin-top:0">Gurita</h4>
+            <ul>
+              <li>Cephalopoda (Mollusca)</li>
+              <li>Predator laut</li>
+              <li>Kamuflase cepat</li>
+            </ul>
+          </div></div>
+          <div class="card"><div class="body">
+            <h4 style="margin-top:0">Gajah</h4>
+            <ul>
+              <li>Mammalia (Chordata)</li>
+              <li>Herbivora besar</li>
+              <li>Struktur sosial matriarkal</li>
+            </ul>
+          </div></div>
+          <div class="card"><div class="body">
+            <h4 style="margin-top:0">Belalang</h4>
+            <ul>
+              <li>Insecta (Arthropoda)</li>
+              <li>Herbivora</li>
+              <li>Metamorfosis tidak sempurna</li>
+            </ul>
+          </div></div>
+          <div class="card"><div class="body">
+            <h4 style="margin-top:0">Tupai</h4>
+            <ul>
+              <li>Mammalia (Rodentia)</li>
+              <li>Omnivora ringan</li>
+              <li>Penyebar biji</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">© <span id="tahun"></span> Susila • Kelas X6 • No. Absen 5. Dibuat dengan HTML, CSS, & sedikit JavaScript. Gunakan tombol cetak di atas untuk menyimpan sebagai PDF.</p>
+  </main>
+
+  <script>
+    // Tanggal lokal Indonesia
+    const tanggalEl = document.getElementById('tanggal');
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' });
+    tanggalEl.textContent = fmt.format(now);
+    document.getElementById('tahun').textContent = now.getFullYear();
+
+    // Scroll halus untuk anchor
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
